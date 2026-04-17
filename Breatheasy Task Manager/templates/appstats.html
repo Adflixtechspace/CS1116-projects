@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Application Statistics</h1>
+</header>
+
+<nav>
+    <a href="{{url_for('home')}}">Return Home</a>
+</nav>
+
+<main>
+    <table>
+        {% for data in data_list %}
+        <tr>
+            <td>{{ data }}</td>
+            <td>{{data_list[data]}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</main>
+
+{% endblock %}

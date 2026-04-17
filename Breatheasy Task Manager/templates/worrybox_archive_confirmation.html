@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Worry Box</h1>
+</header>
+
+<main>
+    <h2>Are you sure you want to delete this worry?</h2>
+    <form action="{{ url_for('clear_worry', worry_id=worry_id) }}" method="POST">
+        <button type="submit">Delete Worry</button>
+    </form>
+    <a href="{{ url_for('worrybox_archive')}}">Cancel</a>
+</main>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Suggestion Viewer</h1>
+</header>
+
+<nav>
+    <a href="{{url_for('home')}}">Return Home</a>
+</nav>
+
+<main>
+    {% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+    {% endfor %}
+    <h2>{{ message }}</h2>
+    {% for suggestion in suggestions %}
+    <p>Suggestion: {{ suggestion["suggestion"] }}</p>
+    <p>User ID: {{ suggestion["userid"] }}</p>
+    <p>Created: {{ suggestion["created_at"] }}</p>
+    <form action="{{ url_for('suggestions_viewer_confirmation', suggestion_id=suggestion['id']) }}" method="POST">
+        <button type="submit">Clear Suggestion</button>
+    </form>
+    <br />
+    {% endfor %}
+</main>
+
+{% endblock %}

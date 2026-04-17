@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Worry Box</h1>
+</header>
+
+<main>
+    <h2>Are you sure you want to clear this suggestion?</h2>
+    <form action="{{ url_for('clear_suggestion', suggestion_id=suggestion_id) }}" method="POST">
+        <button type="submit">Clear Suggestion</button>
+    </form>
+    <a href="{{ url_for('suggestions_viewer')}}">Cancel</a>
+</main>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Task Manager</h1>
+</header>
+
+<nav>
+    <a href="{{url_for('home')}}">Return Home</a>
+    <a href="{{url_for('task_creator')}}">Create Task</a>
+</nav>
+
+<main>
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    <h2>Filter Tasks</h2>
+    <form action="" method="POST" novalidate>
+
+    {{ form.hidden_tag() }}
+    
+    {{ form.name.label }}
+    {{ form.name() }}
+    {% for error in form.name.errors %}
+        {{ error }}
+    {% endfor %}
+    <br/>
+
+    {{ form.duration.label }}
+    {{ form.duration() }}
+    <br/>
+
+    {{ form.status.label }}
+    {{ form.status() }}
+    <br/>
+
+    {{ form.submit() }}
+
+    </form>
+
+    <section>
+    <h2>{{ message }}</h2>
+    {% if tasks %}
+    <p>Select tasks to activate. These will appear on the home page.</p>
+    <p>Beware of active task limits modifiable in settings.</p>
+    {% endif %}
+    {% for task in tasks %}
+    <section>
+        <p>Task: {{ task["task_context"] }}</p>
+        <p>Duration: {{ task["duration"] }}</p>
+        {% if task["status"] == "backlog" %}
+            <form action="{{ url_for('activate_deactivate_task', task_id=task['id']) }}" method="POST">
+                <button type="submit">Activate</button>
+            </form>
+        {% else %}
+            <form action="{{ url_for('activate_deactivate_task', task_id=task['id']) }}" method="POST">
+                <button type="submit">Deactivate</button>
+            </form>
+        {% endif %}
+    </section>
+    {% endfor %}
+    </section>
+</main>
+
+{% endblock %}

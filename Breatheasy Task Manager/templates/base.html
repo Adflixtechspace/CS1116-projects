@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+    <title>Breatheasy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='core_styles.css')}}" />
+    <link rel="icon" href="{{ (url_for('static', filename='favicon.ico'))}}" />
+</head>
+
+<body>
+    {% block main_content %}{% endblock %}
+    <footer><small>Application created by Adam Field 2026</small></footer>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Write a worry</h1>
+</header>
+
+<nav>
+    <a href="{{url_for('home')}}">Return Home</a>
+    <a href="{{url_for('worrybox_archive')}}">Open worry box</a>
+</nav>
+
+<main>
+    <form action="" method="POST" novalidate>
+
+        {{ form.hidden_tag() }}
+
+        {{ form.message.label }}
+        {{ form.message() }}
+        {% for error in form.message.errors %}
+        {{ error }}
+        {% endfor %}
+        <br />
+
+        {{ form.submit() }}
+
+    </form>
+
+</main>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+<header>
+    <h1>Home</h1>
+</header>
+
+<nav>
+    <a href="{{ url_for('logout') }}">Logout</a>
+    <a href="{{url_for('task_manager')}}">Task Manager</a>
+    <a href="{{url_for('worrybox')}}">Write a worry</a>
+    <a href="{{url_for('settings')}}">Settings</a>
+    <a href="{{url_for('suggestion')}}">Leave a suggestion</a>
+    {% if session['isadmin'] == 1 %}
+    <h2>Admin features:</h2>
+    <a href="{{url_for('suggestions_viewer')}}">View suggestions</a>
+    <a href="{{url_for('appstats')}}">App Stats</a>
+    {% endif %}
+</nav>
+
+<main>
+    {% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+    {% endfor %}
+    <section>
+        <h2>{{ message }}</h2>
+        {% for task in tasks %}
+        <section>
+            <p>Task: {{ task["task_context"] }}</p>
+            <p>Duration: {{ task["duration"] }}</p>
+            <form action="{{ url_for('complete_task', task_id=task['id']) }}" method="POST">
+                <button type="submit">Complete</button>
+            </form>
+        </section>
+        {% endfor %}
+    </section>
+</main>
+
+{% endblock %}

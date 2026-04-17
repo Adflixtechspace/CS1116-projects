@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Task Manager</h1>
+</header>
+
+<nav>
+    <a href="{{url_for('home')}}">Return Home</a>
+    <a href="{{url_for('task_manager')}}">Return to Tasks</a>
+</nav>
+
+<main>
+    <h2>Create Task</h2>
+    <form action="" method="POST" novalidate>
+
+        {{ form.hidden_tag() }}
+
+        {{ form.task_context.label }}
+        {{ form.task_context() }}
+        {% for error in form.task_context.errors %}
+        {{ error }}
+        {% endfor %}
+        <br />
+
+        {{ form.duration.label }}
+        {{ form.duration() }}
+
+        {{ form.submit() }}
+
+    </form>
+</main>
+
+{% endblock %}

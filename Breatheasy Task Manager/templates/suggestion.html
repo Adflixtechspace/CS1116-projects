@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Leave a suggestion</h1>
+</header>
+
+<nav>
+    <a href="{{url_for('home')}}">Return Home</a>
+</nav>
+
+<main>
+    <form action="" method="POST" novalidate>
+
+        {{ form.hidden_tag() }}
+
+        {{ form.suggestion.label }}
+        {{ form.suggestion() }}
+        {% for error in form.suggestion.errors %}
+        {{ error }}
+        {% endfor %}
+        <br />
+
+        {{ form.submit() }}
+
+    </form>
+
+</main>
+{% endblock %}

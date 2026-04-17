@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Worry Box</h1>
+</header>
+
+<nav>
+    <a href="{{url_for('home')}}">Return Home</a>
+    <a href="{{url_for('worrybox')}}">Write a worry</a>
+</nav>
+
+<main>
+    {% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+    {% endfor %}
+    <h2>{{ message }}</h2>
+    {% for worry in worries %}
+    <p>Worry: {{ worry["message"] }}</p>
+    <p>Created: {{ worry["created_at"] }}</p>
+    <form action="{{ url_for('worrybox_archive_confirmation', worry_id=worry['id']) }}" method="POST">
+        <button type="submit">Delete worry</button>
+    </form>
+    <br />
+    {% endfor %}
+</main>
+
+{% endblock %}

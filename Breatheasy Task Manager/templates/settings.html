@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<header>
+    <h1>Settings</h1>
+</header>
+
+<main>
+    <form action="" method="POST" novalidate>
+
+        {{ form.hidden_tag() }}
+
+        {{ form.max_active_tasks.label }}
+        {{ form.max_active_tasks() }}
+        {% for error in form.max_active_tasks.errors %}
+        {{ error }}
+        {% endfor %}
+        <br />
+
+        {{ form.max_active_long_tasks.label }}
+        {{ form.max_active_long_tasks() }}
+        {% for error in form.max_active_long_tasks.errors %}
+        {{ error }}
+        {% endfor %}
+        <br />
+
+        <a href="{{url_for('home')}}">Cancel</a>
+        {{ form.submit() }}
+
+        <p><strong>Warning: All active tasks will be deactivated to comply with changes made.</strong></p>
+    </form>
+</main>
+
+{% endblock %}
