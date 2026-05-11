@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block main_content %}
+
+<nav>
+    <a href="{{url_for('index')}}">Return Home</a>
+</nav>
+
+<main>
+    <section>
+        <h2>Top 10 Normal Mode Runs</h2>
+        {% for record in leaderboards[0] %}
+        <p>Username: {{ record["username"] }}</p>
+        <p>Score achieved: {{ record["score"]}}</p>
+        <p>Created: {{ record["timestamp"] }}</p>
+        <br />
+        {% endfor %}
+    </section>
+    <section>
+        <h2>Top 10 Hard Mode Runs</h2>
+        {% for record in leaderboards[1] %}
+        <p>Username: {{ record["username"] }}</p>
+        <p>Score achieved: {{ record["score"]}}</p>
+        <p>Created: {{ record["timestamp"] }}</p>
+        <br />
+        {% endfor %}
+    </section>
+</main>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+<!--Hard Mode Game-->
+{% extends "base.html" %}
+
+{% block javascript %}
+<script src="{{url_for('static', filename='hardModeLevels.js')}}"></script>
+<script src="{{url_for('static', filename='game.js')}}" type="module"></script>
+{% endblock %}
+
+{% block main_content %}
+<canvas width="320" height="240"></canvas>
+<a href="{{url_for('index')}}">Return Home</a>
+{% endblock %}

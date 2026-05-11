@@ -1,0 +1,52 @@
+<!--Home Screen-->
+{% extends "base.html" %}
+
+{% block main_content %}
+<nav>
+    {% if g.user %}
+    <p>Welcome, {{session['username']}}</p>
+    {% endif %}
+    <h2>Play Sneaky Snitch</h2>
+    <a href="{{url_for('normalMode')}}">Normal Mode</a>
+    <a href="{{url_for('hardMode')}}">Hard Mode</a>
+    <h2>Leaderboards</h2>
+    {% if not g.user %}
+    <a href="{{url_for('register')}}">Register</a>
+    <a href="{{url_for('login')}}">Log In</a>
+    {% else %}
+    <a href="{{url_for('logout')}}">Log Out</a>
+    {% endif %}
+    <a href="{{url_for('leaderboards')}}">Leaderboards</a>
+</nav>
+<main>
+    <h2>How To Play</h2>
+    <a href="{{url_for('instructions')}}">Instructions</a>
+    <h2>Controls</h2>
+    <section>
+        <h3>Movement</h3>
+        <p>Player can move in 8 directions:</p>
+        <p>Up: <b>W</b> or <b>Arrow Up</b> keys</p>
+        <p>Down: <b>S</b> or <b>Arrow Down</b> keys</p>
+        <p>Left: <b>A</b> or <b>Arrow Left</b> keys</p>
+        <p>Right: <b>D</b> or <b>Arrow Right</b> keys</p>
+    </section>
+    <section>
+        <h3>Run</h3>
+        <p>Run allows player to increase their top speed:</p>
+        <p>Run: <b>Space key</b></p>
+    </section>
+    <section>
+        <h3>Cheats</h3>
+        <p>Invincibility grants player immunity to all humans:</p>
+        <p>Invincibility on: <b>I</b></p>
+        <p>Invincibility off: <b>O</b></p>
+    </section>
+</main>
+<footer>
+    <small>Music by <a
+            href="https://pixabay.com/users/bentomusic-51424214/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=391928">BentoMusic</a>
+        from <a
+            href="https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=391928">Pixabay</a></small>
+    <small>Game created by Adam Field 2026</small>
+</footer>
+{% endblock %}

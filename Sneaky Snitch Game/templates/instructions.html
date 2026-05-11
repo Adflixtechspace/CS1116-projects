@@ -1,0 +1,35 @@
+<!--Instruction Screen-->
+{% extends "base.html" %}
+
+{% block main_content %}
+    <nav>
+        <a href="{{url_for('index')}}">Return Home</a>
+    </nav>
+    <main>
+        <section>
+            <h2>Objective</h2>
+            <p>Player must travel through the building, dodging other humans and nabbing loot to find the 'handsome
+                potion' at the very top.</p>
+            <p>After this, player must run back down the stairs and exit the building with the potion in hand.</p>
+            <figure>
+                <img src="{{url_for('static', filename='sprites/instructionImage1.png')}}"
+                    alt="Diagram of points player needs to reach to beat the game" />
+                <figcaption>Diagram of points player needs to reach to beat the game</figcaption>
+            </figure>
+            <p>Player must reach point A to point B whilst not being caught by the humans patrolling the area. Failure
+                to avoid this results in a game over. You got caught!</p>
+            <p>Treasure chests containing loot can be found in the area. Collecting these increases your total score.
+                <strong>These are completely optional to collect.</strong>
+            </p>
+        </section>
+        <section>
+            <h2>Score</h2>
+            <p>Score depends on 3 factors:</p>
+            <ul>
+                <li><b>Loot:</b> Collecting as many as possible to earn points. Points earnt per room is 750 in Normal Mode and 1000 in Hard Mode.</li>
+                <li><b>Potion:</b> Player earns an additional 500 points when the potion is obtained.</li>
+                <li><b>Time:</b> Up to 1000 bonus points depending on if you get to the end and how fast you did so.</li>
+            </ul>
+        </section>
+    </main>
+{% endblock %}
